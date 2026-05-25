@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <record id="view_weather_report_form" model="ir.ui.view">
+    <field name="name">weather.report.form</field>
+    <field name="model">weather.report</field>
+    <field name="arch" type="xml">
+        <form>
+            <header>
+                <button name="action_get_weather" 
+                        string="Actualizar Clima" 
+                        type="object" 
+                        class="oe_highlight"/>
+            </header>
+            <sheet>
+                <group>
+                    <group string="Ubicación">
+                        <field name="nom"/>
+                        <field name="lat"/>
+                        <field name="longi"/>
+                    </group>
+                    <group string="Resultado API">
+                        <field name="temp"/>
+                        <field name="viento"/>
+                        <field name="fecha_recuperacion"/>
+                    </group>
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+    <record id="view_weather_report_tree" model="ir.ui.view">
+        <field name="name">weather.report.tree</field>
+        <field name="model">weather.report</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="nom"></field>  
+                <field name="lat"></field>  
+                <field name="longi"></field>
+                <field name="temp"></field>
+                <field name="viento"></field>
+                <field name="fecha_recuperacion"></field>
+                <button name="action_get_weather"
+                        string="Actualizar clima"
+                        type="object"
+                        class="btn-primary"
+                        icon="fa-cloud-download"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_weather_report" model="ir.actions.act_window">
+        <field name="name">Reportes de Clima</field>
+        <field name="res_model">weather.report</field>
+        <field name="view_mode">list, form</field>
+    </record>
+
+    <menuitem id="menu_weather_root" name="Clima API"/>
+
+    <menuitem id="menu_weather_report_menu"
+              name="Consultas"
+              parent="menu_weather_root"
+              action="action_weather_report"/>
+</odoo>
